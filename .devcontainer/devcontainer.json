@@ -9,13 +9,13 @@
   "customizations": {
     "vscode": {
       "extensions": [
-        "ms-python.python",
-      ]
+        "ms-python.python"
+      ],
+      "settings": {
+        "python.defaultInterpreterPath": "/usr/local/bin/python",
+        "python.analysis.typeCheckingMode": "basic"
+      }
     }
-  },
-  "settings": {
-    "python.defaultInterpreterPath": "/usr/local/bin/python",
-    "python.analysis.typeCheckingMode": "basic"
   },
   "remoteUser": "root"
 }
