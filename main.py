@@ -11,6 +11,8 @@ def build_training_data():
       texture: 0 = smooth, 1 = bumpy
     - Labels: 0 = apple, 1 = orange
     """
+
+    # Feature matrix
     X = np.array([
         [150, 0],  # smooth, lighter  -> apple
         [140, 0],  # smooth, lighter  -> apple
@@ -20,6 +22,7 @@ def build_training_data():
         [160, 1],  # bumpy            -> orange
     ])
 
+    # Label vector
     y = np.array([
         0,  # apple
         0,  # apple
@@ -32,13 +35,35 @@ def build_training_data():
     return X, y
 
 
+def build_test_data():
+    """
+    Labeled fruits the model never sees during training,
+    used to check what it learned.
+    """
+
+    X_test = np.array([
+        [145, 0],  # smooth, lighter  -> apple
+        [135, 0],  # smooth, lighter  -> apple
+        [175, 1],  # bumpy, heavier   -> orange
+        [165, 1],  # bumpy, heavier   -> orange
+    ])
+
+    y_test = np.array([0, 0, 1, 1])
+
+    return X_test, y_test
+
+
 def main():
     X, y = build_training_data()
+    X_test, y_test = build_test_data()
 
     clf = DecisionTreeClassifier(random_state=42)
     clf.fit(X, y)
 
-    # Example "test" fruits: [weight, texture]
+    # Score the model on the labeled test data
+    accuracy = clf.score(X_test, y_test)
+
+    # New unlabeled fruits to classify: [weight, texture]
     #  texture: 0 = smooth, 1 = bumpy
     test_samples = np.array([
         [160, 0],  # 160g, smooth
@@ -51,7 +76,10 @@ def main():
     label_names = {0: "apple", 1: "orange"}
 
     print("Training data shape:", X.shape)
-    print("Test samples shape:", test_samples.shape)
+    print("Test data shape:", X_test.shape)
+    print(f"Accuracy on test data: {accuracy:.2f}")
+    print()
+    print("New fruits shape:", test_samples.shape)
     print()
 
     for i, sample in enumerate(test_samples):
